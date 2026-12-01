@@ -1,7 +1,7 @@
 # 6ID Distributed Ecosystem
 
 **Status:** Corporate / Private (6ID Trading Solutions)
-**Role:** Full-Stack & Systems Architecture Engineer
+**Role:** Freelance engineer, later co-founder of [TessTrade](https://github.com/samuelmonteirotf/TessTrade) with the client
 *Source code withheld under corporate security policies.*
 
 The 6ID ecosystem is a distributed infrastructure designed to manage licenses, authenticate users, and process administration tasks for trading platforms. It consists of a centralized API backend, a web management console, and a native Windows desktop client.
@@ -43,10 +43,13 @@ graph TD
 ## Technical Implementations
 
 **Asynchronous Data Layer**
-The backend utilizes FastAPI combined with Asyncpg and SQLAlchemy 2.0 to handle highly concurrent license validation requests from thousands of desktop clients simultaneously, preventing thread blocking during I/O operations.
+The backend utilizes FastAPI combined with Asyncpg and SQLAlchemy 2.0 to handle concurrent license validation requests from desktop clients, preventing thread blocking during I/O operations.
 
 **Optimized Desktop Runtime**
 The Windows client is compiled using aggressive .NET 8 optimization flags (`PublishReadyToRun`, `TieredPGO`, `ServerGarbageCollection=false`). This produces a standalone, self-contained executable that minimizes cold start time and reduces the memory overhead typical of standard WPF applications.
 
 **Unified Type Validation**
 While the backend validates incoming payloads strictly using Pydantic, the Next.js frontend mirrors this validation on the client edge using Zod and React Hook Form. This ensures data integrity before network transmission and eliminates malformed requests hitting the API proxy.
+
+**Incident Response and Hardening**
+After an attack on the production server, I led the response and hardened the stack: authenticated payment webhooks, database and API ports closed to the internet, and public traffic moved behind a Cloudflare Tunnel with SSH, HTTP and HTTPS closed on both IPv4 and IPv6.
